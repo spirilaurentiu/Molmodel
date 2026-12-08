@@ -615,6 +615,17 @@ std::string OpenMMPluginInterface::initializeOpenMM(bool allowReferencePlatform,
     try {
         auto& platform = OpenMM::Platform::getPlatformByName(PLATFORM_NAME);
         openMMContext = std::make_unique<OpenMM::Context>(*openMMSystem, *openMMIntegrator, platform);
+        
+        #if OPENMM_PLATFORM_OPENCL
+        std::string OpenCLPlatformNameStr;
+        std::string OpenCLDeviceNameStr;
+        OpenCLPlatformNameStr = openMMContext->getPlatform().getPropertyValue(*openMMContext, "OpenCLPlatformName");
+        OpenCLDeviceNameStr = openMMContext->getPlatform().getPropertyValue(*openMMContext, "OpenCLDeviceName");
+        std::cout << "OpenCL Platform Name: " << OpenCLPlatformNameStr << std::endl;
+        std::cout << "OpenCL Device Name: " << OpenCLDeviceNameStr << std::endl;
+        #endif
+
+
         const double speed = openMMContext->getPlatform().getSpeed();
 
         if (speed <= 1 && !allowReferencePlatform) {
