@@ -3166,12 +3166,6 @@ MassProperties Cluster::calcMassProperties
 
         SimTK::DuMM::AtomIndex dAIx = aap->atomIndex;
 
-        /*! <!-- desk_mass_related --> */
-        //const Real atomMass = mm.getAtomMass(dAIx);
-
-		// std::cout << std::fixed << std::setprecision(6);
-		//std::cout <<"STUDY_Cluster::calcMassProperties" <<" dAIx "<< dAIx <<" mass "<< atomMass << std::endl;
-
         // Get the mass of the nucleus
         SimTK::Real femto2nano = 0.000001;
         Real ra = atomMass;
@@ -3190,6 +3184,15 @@ MassProperties Cluster::calcMassProperties
         sphericalInertia *= atomMass;
 		sphericalInertia += pointMass;
         inertia_Spheres += sphericalInertia;
+
+        /*! <!-- desk_mass_related --> */
+        //const Real atomMass = mm.getAtomMass(dAIx);
+		// std::cout << std::fixed << std::setprecision(6);
+		// std::cout <<"STUDY_Cluster::calcMassProperties" <<" dAIx "<< dAIx <<" mass "<< atomMass
+        //     <<" station "<< aap->station
+        //     <<" pointMass "<< pointMass
+        //     <<" sphericalInertia "<< sphericalInertia
+        //     << std::endl << std::flush;
 
         ++aap;
     }
